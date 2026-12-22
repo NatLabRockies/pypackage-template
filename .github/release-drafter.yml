@@ -42,6 +42,9 @@ categories:
           types: ['chore', 'ci', 'build', 'test', 'style']
   - title: 'Other Changes'
 autolabeler:
+  - label: 'breaking'
+    title:
+      - '/^\w+(\([^)]*\))?!:/'
   - label: 'documentation'
     files:
       - 'docs/**/*'
