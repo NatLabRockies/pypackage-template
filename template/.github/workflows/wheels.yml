@@ -1,10 +1,13 @@
 name: Release Wheels
 
-permissions: write-all
+permissions:
+  contents: write
+  # PyPI trusted publishing (`uv publish`)
+  id-token: write
 
 on:
   release:
-    types: [created, published]
+    types: [published]
 
 jobs:
   build_wheels:
