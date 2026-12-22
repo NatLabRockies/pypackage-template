@@ -1,0 +1,20 @@
+name: Check PR
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, labeled, unlabeled, ready_for_review]
+
+concurrency:
+  group: check-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+
+jobs:
+  check_pr:
+    runs-on: ubuntu-latest
+    steps:
+      # Fails unless the PR title (conventional commit) or labels match a
+      # release-drafter category; `skip-changelog` PRs are skipped.
+      - name: Check PR category
+        uses: release-drafter/release-drafter/check-pr@219950ee989b0cc9e6515de35a006bb6686309b7 # v8.0.0

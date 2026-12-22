@@ -15,7 +15,9 @@ updates:
       - "security"
 
   - package-ecosystem: "github-actions"
-    directory: "/"
+    directories:
+      - "/"
+      - "/template/.github/workflows"
     schedule:
       interval: weekly
       day: tuesday

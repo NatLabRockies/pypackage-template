@@ -277,17 +277,24 @@ Releases
 
 When you are ready to release a new version of {{ project_name }}, please follow these steps:
 
+.. note::
+
+   The draft release notes are grouped, and the next version is chosen, from
+   each merged PR's labels or its `Conventional Commits <https://www.conventionalcommits.org/>`_
+   style title (e.g. ``feat: ...``, ``fix: ...``, ``feat!: ...`` for breaking changes).
+   Add the ``skip-changelog`` label to leave a PR out of the release notes.
+
 1) Ensure that all tests on the main branch are passing
 2) Wait until the "Release Drafter" GitHub Action has completed successfully
 3) Click on "Releases" on the bottom right of the main page of the GitHub repository
 4) You should see a draft release at the top of the page. Click on the pencil icon in the top left to edit
-5) Click on the "Select Tag" dropdown and type in a **new** tag. Be sure to follow `Semantic Versioning <https://semver.org/>`_. You may be prompted to create the new tag - make sure to do so
+5) Confirm the tag pre-filled by Release Drafter (``vX.Y.Z``) follows `Semantic Versioning <https://semver.org/>`_ for the changes being released; adjust it if needed. The tag is created when the release is published
 6) Proofread the release notes and make any necessary adjustments
 7) Click "Publish Release"
 8) Once the release is published and the tag has been created, you need to manually update the pixi lockfile:
 
    a) Check out a new branch (e.g., ``update-lockfile-vX.Y.Z``)
-   b) Run ``pixi update nrel-compass`` to update the lockfile with the new {{ project_name }} version
+   b) Run ``pixi update {{ project_slug }}`` to update the lockfile with the new {{ project_name }} version
    c) If needed, run ``pixi reinstall`` or ``pixi reinstall -e dev`` to ensure the environment is consistent
    d) Commit the updated ``pixi.lock`` file
    e) Push your branch and open a PR with a title like "Update pixi lockfile for vX.Y.Z release"

@@ -1,53 +1,50 @@
 name-template: 'v$RESOLVED_VERSION'
 tag-template: 'v$RESOLVED_VERSION'
-change-template: '- $TITLE (#$NUMBER) @$AUTHOR'
+change-template: '- $CHANGE_TITLE ($CHANGE_REFERENCE) $CHANGE_AUTHORS'
+change-title-escapes: '\<*_&'
+# Changes match by label or by conventional PR title (e.g. `feat:`, `fix!:`).
+# The highest `semver-increment` among included changes defines the next version.
 categories:
+  - type: 'pre-exclude'
+    when:
+      label: 'skip-changelog'
   - title: 'Breaking Changes'
-    labels:
-      - 'breaking'
+    semver-increment: 'major'
+    exclusive: true
+    when:
+      - label: 'breaking'
+      - conventional:
+          breaking: true
   - title: 'Features'
-    labels:
-      - 'feature'
-      - 'enhancement'
-      - 'new computation'
+    semver-increment: 'minor'
+    exclusive: true
+    when:
+      - labels: ['feature', 'enhancement', 'new computation']
+      - conventional:
+          type: 'feat'
   - title: 'Bug Fixes'
-    labels:
-      - 'fix'
-      - 'bug'
-      - 'bugfix'
+    exclusive: true
+    when:
+      - labels: ['fix', 'bug', 'bugfix']
+      - conventional:
+          type: 'fix'
   - title: 'Updates'
-    labels:
-      - 'refactor'
-      - 'documentation'
+    exclusive: true
+    when:
+      - labels: ['refactor', 'documentation']
+      - conventional:
+          types: ['refactor', 'perf', 'docs']
   - title: 'Chores'
-    labels:
-      - 'dependencies'
-      - 'chore'
-      - 'github_actions'
+    collapse-after: 5
+    when:
+      - labels: ['dependencies', 'chore', 'github_actions']
+      - conventional:
+          types: ['chore', 'ci', 'build', 'test', 'style']
   - title: 'Other Changes'
-    labels:
-      - '*'
-version-resolver:
-  major:
-    labels:
-      - 'breaking'
-  minor:
-    labels:
-      - 'feature'
-      - 'enhancement'
-      - 'new computation'
-  patch:
-    labels:
-      - 'fix'
-      - 'bug'
-      - 'bugfix'
-      - 'refactor'
-      - 'documentation'
-      - 'dependencies'
-      - 'chore'
-      - 'github_actions'
-  default: patch
 autolabeler:
+  - label: 'breaking'
+    title:
+      - '/^\w+(\([^)]*\))?!:/'
   - label: 'documentation'
     files:
       - 'docs/**/*'
@@ -76,7 +73,10 @@ template: |
 
   $CHANGES
 
+  ## New Contributors
+  $NEW_CONTRIBUTORS
+
   ## Contributors
   $CONTRIBUTORS
 
-  **Full Changelog**: https://github.com/$OWNER/$REPO/compare/$PREVIOUS_TAG...v$RESOLVED_VERSION
+  **Full Changelog**: https://github.com/$OWNER/$REPOSITORY/compare/$PREVIOUS_TAG...$RESOLVED_TAG
