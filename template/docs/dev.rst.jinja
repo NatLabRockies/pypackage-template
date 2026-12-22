@@ -277,6 +277,13 @@ Releases
 
 When you are ready to release a new version of {{ project_name }}, please follow these steps:
 
+.. note::
+
+   The draft release notes are grouped, and the next version is chosen, from
+   each merged PR's labels or its `Conventional Commits <https://www.conventionalcommits.org/>`_
+   style title (e.g. ``feat: ...``, ``fix: ...``, ``feat!: ...`` for breaking changes).
+   Add the ``skip-changelog`` label to leave a PR out of the release notes.
+
 1) Ensure that all tests on the main branch are passing
 2) Wait until the "Release Drafter" GitHub Action has completed successfully
 3) Click on "Releases" on the bottom right of the main page of the GitHub repository
